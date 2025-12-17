@@ -137,7 +137,10 @@ class PenjualanController extends Controller
                 $hargaBeli = DB::selectOne("SELECT harga FROM barang WHERE idbarang = ?", [$detail['idbarang']])->harga;
                 
                 // Hitung harga jual dengan margin
-                $hargaJual = round($hargaBeli * (1 + ($persenMargin / 100)), 0);
+                $hargaJual = DB::selectOne("
+                    SELECT fn_hitung_harga_jual(?, ?) AS harga_jual
+                ", [$hargaBeli, $idmargin])->harga_jual;
+                
                 $subtotal = $hargaJual * $detail['jumlah'];
                 
                 // Insert detail penjualan
