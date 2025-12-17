@@ -167,8 +167,6 @@ class PenerimaanController extends Controller
                         $detail['harga_satuan']
                     ]);
                     
-                    // Update kartu stok (stok masuk)
-                    // Hitung stok sebelum dan sesudah
                     $stokSebelum = DB::selectOne("SELECT fn_cek_stok(?) AS stok", [$detail['idbarang']])->stok;
                     $stokSekarang = $stokSebelum + $jumlahTerima;
                     
